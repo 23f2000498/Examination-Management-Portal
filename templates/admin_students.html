@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Students{% endblock %}
+
+{% block content %}
+
+<h2>Registered Students</h2>
+
+{% if students %}
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Contact</th>
+            <th>Allocated Examinations</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for student in students %}
+
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.department or "-" }}</td>
+            <td>{{ student.contact or "-" }}</td>
+
+            <td>
+                {% set active_bookings = student.student_bookings
+                    |selectattr("status", "equalto", "Booked")
+                    |list %}
+
+                {% if active_bookings %}
+
+                    {% for booking in active_bookings %}
+
+                        <div class="mb-2">
+                            <strong>{{ booking.slot.examination.name }}</strong>
+                            <br>
+                            Date: {{ booking.slot.slot_date }}
+                            <br>
+                            Time: {{ booking.slot.start_time }}
+                            - {{ booking.slot.end_time }}
+                        </div>
+                    {% endfor %}
+
+                {% else %}
+                    No active examinations allocated
+                {% endif %}
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+    No registered students found.
+</div>
+
+{% endif %}
+
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+
+{% endblock %}

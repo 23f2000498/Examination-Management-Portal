@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Evaluations{% endblock %}
+
+{% block content %}
+
+<h2>Manage Evaluations</h2>
+
+{% if evaluations %}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Examination</th>
+                <th>Total Marks</th>
+                <th>Evaluation Date</th>
+                <th>Result Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for evaluation in evaluations %}
+
+            <tr>
+                <td>
+                    {{ evaluation.booking.student.name }}
+                </td>
+                <td>
+                    {{ evaluation.booking.slot.examination.name }}
+                </td>
+                <td>
+                    {{ evaluation.total_marks }}
+                </td>
+                <td>
+                    {{ evaluation.evaluated_at.strftime("%d-%m-%Y %H:%M") }}
+                </td>
+                <td>
+
+                    {% if evaluation.is_published %}
+
+                        <span class="badge bg-success">Published</span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">Not Published</span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if evaluation.is_published %}
+
+                        <span class="badge bg-success">Already Published</span>
+
+                    {% else %}
+
+                        <form method="POST"
+                              action="{{ url_for('publish_evaluation', evaluation_id=evaluation.id) }}">
+
+                            <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Are you sure you want to publish this result?');">Publish Result</button>
+
+                        </form>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">No evaluations found.</div>
+
+{% endif %}
+
+<a href="{{ url_for('examiner_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+
+{% endblock %}

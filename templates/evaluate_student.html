@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Evaluate Student{% endblock %}
+
+{% block content %}
+
+<h2>Evaluate Student</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Student Details</h5>
+
+        <p><strong>Name:</strong> {{ booking.student.name }}</p>
+        <p><strong>Email:</strong> {{ booking.student.email }}</p>
+        <p><strong>Examination:</strong> {{ booking.slot.examination.name }}</p>
+        <p><strong>Maximum Marks:</strong> {{ booking.slot.examination.maximum_marks }}</p>
+    </div>
+</div>
+
+<form method="POST">
+
+    <h4>Evaluation Rubrics</h4>
+
+    {% for rubric in rubrics %}
+
+    <div class="card mb-3">
+        <div class="card-body">
+
+            <h5>{{ rubric.creation_name }}</h5>
+
+            <p>
+                <strong>Maximum Marks:</strong>
+                {{ rubric.maximum_marks }}
+            </p>
+
+            <p>
+                <strong>Weightage:</strong>
+                {{ rubric.weightage }}
+            </p>
+
+            {% if rubric.description %}
+                <p>{{ rubric.description }}</p>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">Marks Obtained</label>
+                <input type = "number" name ="marks_{{ rubric.id }}" class="form-control" min="0" max="{{ rubric.maximum_marks }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Remarks</label>
+                <textarea name="remarks_{{ rubric.id }}" class="form-control" rows="2"></textarea>
+            </div>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+    <div class="mb-3">
+        <label class="form-label">Overall Remarks</label>
+        <textarea name="overall_remarks" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Evaluation</button>
+
+    <a href="{{ url_for('examiner_bookings') }}" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+{% endblock %}

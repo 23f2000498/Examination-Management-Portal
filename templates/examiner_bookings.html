@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Booked Students{% endblock %}
+
+{% block content %}
+
+<h2>Booked Students</h2>
+
+{% if slots %}
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Examination</th>
+            <th>Slot Date</th>
+            <th>Time</th>
+            <th>Capacity</th>
+            <th>Available Seats</th>
+            <th>Booked Students</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for slot in slots %}
+
+        {% set active_bookings = slot.bookings |selectattr("status", "equalto", "Booked") |list %}
+
+        <tr>
+            <td>{{ slot.examination.name }}</td>
+            <td>{{ slot.slot_date }}</td>
+            <td>
+                {{ slot.start_time }} - {{ slot.end_time }}
+            </td>
+            <td>{{ slot.maximum_capacity }}</td>
+            <td>{{ slot.available_seats }}</td>
+
+            <td>
+
+                {% if active_bookings %}
+
+                    {% for booking in active_bookings %}
+
+                        <div class="mb-3">
+
+                            <strong>{{ booking.student.name }}</strong>
+
+                            <br>
+
+                            {{ booking.student.email }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    No students booked
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if active_bookings %}
+
+                    {% for booking in active_bookings %}
+
+                        <a href="{{ url_for('evaluate_student', booking_id=booking.id) }}" class="btn btn-primary btn-sm mb-2">Evaluate</a>
+
+                        <br>
+
+                    {% endfor %}
+
+                {% else %}
+                    -
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<p>No slots found.</p>
+
+{% endif %}
+
+<a href="{{ url_for('examiner_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+
+{% endblock %}

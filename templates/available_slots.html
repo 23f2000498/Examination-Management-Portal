@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block title %}Available Slots{% endblock %}
+
+{% block content %}
+
+<h2>Available Slots</h2>
+
+<p><strong>Examination:</strong> {{ examination.name }}</p>
+
+<p><strong>Course:</strong> {{ examination.course.name }}</p>
+
+<hr>
+
+<h3>Choose Your Slot</h3>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>Slot ID</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Available Seats</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for slot in slots %}
+
+            <tr>
+
+                <td>{{ slot.id }}</td>
+                <td>{{ slot.slot_date }}</td>
+                <td>{{ slot.start_time }}</td>
+                <td>{{ slot.end_time }}</td>
+                <td>{{ slot.available_seats }}</td>
+                <td>
+                    {% if existing_booking and existing_booking.slot_id == slot.id %}
+
+                        <span class="badge bg-success">
+                            Already Booked
+                        </span>
+
+                    {% elif existing_booking %}
+
+                        <span class="text-muted">
+                            Another slot booked
+                        </span>
+
+                    {% else %}
+
+                        <form method="POST"
+                              action="{{ url_for('book_slot', slot_id=slot.id) }}">
+
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm">
+                                Book Slot
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6" class="text-center">
+                    No available slots for this examination.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<a href="{{ url_for('student_dashboard') }}"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>
+
+{% endblock %}

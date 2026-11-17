@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Slot{% endblock %}
+
+{% block content %}
+
+<h2>Edit Slot</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">Examination</label>
+        <input type="text" class="form-control" value="{{ slot.examination.name }}" disabled>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Slot Date</label>
+        <input type="date" name="slot_date" class="form-control" value="{{ slot.slot_date.strftime('%Y-%m-%d') }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Start Time</label>
+        <input type="time" name="start_time" class="form-control" value="{{ slot.start_time.strftime('%H:%M') }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">End Time</label>
+        <input type="time" name="end_time" class="form-control" value="{{ slot.end_time.strftime('%H:%M') }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Maximum Capacity</label>
+        <input type="number" name="maximum_capacity" class="form-control" value="{{ slot.maximum_capacity }}" min="1" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Slot</button>
+
+    <a href="{{ url_for('manage_slots') }}" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+{% endblock %}

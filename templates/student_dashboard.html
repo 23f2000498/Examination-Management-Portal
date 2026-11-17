@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+
+<h2>Student Dashboard</h2>
+    
+<p>Welcome, {{ current_user.name }}!</p>
+
+<a href = "{{ url_for('my_booking') }}" class = "btn btn-primary">My Booking</a>
+<a href = "{{ url_for('student_results') }}" class = "btn btn-primary">View Results</a>
+<a href = "{{ url_for('student_profile') }}" class = "btn btn-primary">My Profile</a>
+
+
+<hr>
+
+<h3 class = "mt-4">Available Examination</h3>
+
+<div class = "table-responsive">
+
+    <table class = "table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Course</th>
+                <th>Examination</th>
+                <th>Exam Type</th>
+                <th>Duration</th>
+                <th>Maximum Marks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for exam in examinations %}
+
+            <tr>
+                <td>{{ exam.id }}</td>
+                <td>{{ exam.course.name }}</td>
+                <td>{{ exam.name }}</td>
+                <td>{{ exam.exam_type }}</td>
+                <td>{{ exam.duration }}</td>
+                <td>{{ exam.maximum_marks }}</td>
+                <td>
+                    <a href="{{ url_for('view_available_slots', exam_id = exam.id) }}" class = "btn btn-primary btn-sm">View Slots</a>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan = "7" class = "text-center">No examinations are currently available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Rubric Management{% endblock %}
+
+{% block content %}
+
+<h2>Rubric Management</h2>
+
+<hr>
+
+<h3>Add New Rubric</h3>
+
+<form method = "POST" action = "{{ url_for('manage_rubrics') }}">
+
+    <div class = "mb-3">
+        <label class = "form-label">Select Examination</label>
+        <select name = "examination_id" class = "form-select" required>
+            <option value = "">Choose Examination</option>
+
+            {% for exam in examinations %}
+                <option value = "{{ exam.id }}">{{ exam.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Rubric Name</label>
+        <input type = "text" name = "creation_name" class = "form-control" required>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Maximum Marks</label>
+        <input type = "number" name = "maximum_marks" class = "form-control" min = "1" required>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Weightage</label>
+        <input type = "number" name ="weightage" class = "form-control" min = "0.01" step = "0.01" required>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Description</label>
+        <textarea name = "description" class = "form-control"></textarea>
+    </div>
+
+    <button type = "submit" class = "btn btn-primary">Add Rubric</button>
+
+    <a href = "{{ url_for('admin_dashboard') }}" class = "btn btn-secondary">Back to Dashboard</a>
+
+</form>
+
+<hr>
+
+<h3 class = "mt-4">All Rubrics</h3>
+
+<div class = "table-responsive">
+    <table class = "table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Examination</th>
+                <th>Rubric Name</th>
+                <th>Maximum Marks</th>
+                <th>Weightage</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for rubric in rubrics %}
+            <tr>
+                <td>{{ rubric.id }}</td>
+                <td>{{ rubric.examination.name }}</td>
+                <td>{{ rubric.creation_name }}</td>
+                <td>{{ rubric.maximum_marks }}</td>
+                <td>{{ rubric.weightage }}</td>
+                <td>{{ rubric.description }}</td>
+
+                <td>
+                    <a href = "{{ url_for('edit_rubric', rubric_id = rubric.id) }}" class = "btn btn-warning btn-sm">Edit</a>
+
+                    <form method = "POST"
+                        action = "{{ url_for('delete_rubric', rubric_id = rubric.id) }}" style = "display: inline;">
+                        <button type = "submit" class = "btn btn-danger btn-sm" onclick = "return confirm('Are you sure you want to delete this rubric?');">Delete</button>
+                        
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan = "7" class = "text-center">No rubrics available</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}

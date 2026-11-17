@@ -1,0 +1,124 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Results{% endblock %}
+
+{% block content %}
+
+<h2>My Examination Results</h2>
+
+{% if results %}
+
+    {% for result in results %}
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <h5 class="mb-0">{{ result.booking.slot.examination.name }}</h5>
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Course:</strong>{{ result.booking.slot.examination.course.name }}
+            </p>
+
+            <p>
+                <strong>Marks Obtained:</strong>{{ result.total_marks }}
+            </p>
+
+            <p>
+                <strong>Maximum Marks:</strong>{{ result.booking.slot.examination.maximum_marks }}
+            </p>
+
+            <p>
+                <strong>Evaluation Date:</strong>{{ result.evaluated_at.strftime("%d-%m-%Y") }}
+            </p>
+
+            <hr>
+
+            <h5>Rubric-wise Evaluation</h5>
+
+            {% if result.details %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Rubric Name</th>
+                            <th>Maximum Marks</th>
+                            <th>Marks Obtained</th>
+                            <th>Examiner Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for detail in result.details %}
+
+                        <tr>
+                            <td>
+                                {{ detail.rubric.creation_name }}
+                            </td>
+                            <td>
+                                {{ detail.rubric.maximum_marks }}
+                            </td>
+                            <td>
+                                {{ detail.marks_obtained }}
+                            </td>
+                            <td>
+                                {% if detail.remarks %}
+                                    {{ detail.remarks }}
+                                {% else %}
+                                    No remarks
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p>No rubric details available.</p>
+
+            {% endif %}
+
+            <hr>
+
+            <h5>Overall Examiner Feedback</h5>
+
+            {% if result.remarks %}
+
+                <p>{{ result.remarks }}</p>
+
+            {% else %}
+
+                <p>No overall remarks provided.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="alert alert-info">No published results available yet.</div>
+
+{% endif %}
+
+<a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+
+{% endblock %}
+

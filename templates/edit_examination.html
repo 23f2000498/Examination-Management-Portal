@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Examination{% endblock %}
+
+{% block content %}
+
+<h2>Edit Examination</h2>
+
+<hr>
+
+<form method = "POST" action = "{{ url_for('edit_examination', exam_id = examination.id)}}">
+
+    <div class = "mb-3">
+        <label class = "form-label">Examination Name</label>
+        <input type = "text" name = "name" class = "form-control" value = "{{ examination.name }}" required>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Examintion Type</label>
+        <select name = "exam_type" class = "form-select" required>
+            <option value = "Online" {% if examination.exam_type == "Online" %}selected{% endif %}>Online</option>
+            <option value = "Offline" {% if examination.exam_type == "Offline" %}selected{% endif %}>Offline</option>
+            <option value = "Practical" {% if examination.exam_type == "Practical" %}selected{% endif %}>Practical</option>
+        </select>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Duration (Minutes)</label>
+        <input type = "number" name = "duration" class = "form-control" value = "{{ examination.duration }}" min = "1" required>
+    </div>
+
+    <div class = "mb-3">
+        <label class = "form-label">Maximum Marks</label>
+        <input type = "number" name = "maximum_marks" class = "form-control" value = "{{ examination.maximum_marks }}" min = "1" required>
+    </div>
+
+    <button type = "submit" class = "btn btn-primary">
+        Update Examination
+    </button>
+
+    <a href = "{{ url_for('manage_examinations') }}" class = "btn btn-secondary">Cancel</a>
+
+
+</form>
+
+{% endblock %}
